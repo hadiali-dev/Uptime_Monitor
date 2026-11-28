@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Monitor;
 use App\Models\StatusPage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,25 +28,25 @@ class StatusPageController extends Controller
     }
 
     public function store(Request $request): RedirectResponse
-{
-    $ownedMonitorIds = auth()->user()->monitors()->pluck('id');
+    {
+        $ownedMonitorIds = auth()->user()->monitors()->pluck('id');
 
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'slug' => 'required|string|alpha_dash|max:255|unique:status_pages,slug',
-        'monitor_ids' => 'required|array',
-        'monitor_ids.*' => 'in:' . $ownedMonitorIds->implode(','),
-    ]);
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'slug' => 'required|string|alpha_dash|max:255|unique:status_pages,slug',
+            'monitor_ids' => 'required|array',
+            'monitor_ids.*' => 'in:'.$ownedMonitorIds->implode(','),
+        ]);
 
-    $page = auth()->user()->statusPages()->create([
-        'name' => $validated['name'],
-        'slug' => $validated['slug'],
-    ]);
+        $page = auth()->user()->statusPages()->create([
+            'name' => $validated['name'],
+            'slug' => $validated['slug'],
+        ]);
 
-    $page->monitors()->attach($validated['monitor_ids']);
+        $page->monitors()->attach($validated['monitor_ids']);
 
-    return redirect()->route('status-pages.index');
-}
+        return redirect()->route('status-pages.index');
+    }
 
     public function destroy(StatusPage $statusPage): RedirectResponse
     {

@@ -6,16 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-   public function up(): void
-{
-    Schema::create('monitor_status_page', function (Blueprint $table) {
-        $table->foreignId('status_page_id')->constrained()->cascadeOnDelete();
-        $table->foreignId('monitor_id')->constrained()->cascadeOnDelete();
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('monitor_status_page', function (Blueprint $table) {
+            $table->foreignId('status_page_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('monitor_id')->constrained()->cascadeOnDelete();
+            $table->timestamps();
+        });
+    }
 
-public function down(): void
-{
-    Schema::dropIfExists('status_page_monitor');
-}};
+    public function down(): void
+    {
+        Schema::dropIfExists('status_page_monitor');
+    }
+};

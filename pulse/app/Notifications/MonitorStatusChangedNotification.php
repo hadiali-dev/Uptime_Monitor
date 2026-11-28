@@ -14,11 +14,11 @@ class MonitorStatusChangedNotification extends Notification implements ShouldQue
     use Queueable;
 
     public function __construct(
-    public Monitor $monitor,
-    public ?string $oldStatus,
-    public string $newStatus,
-    public ?Check $check,
-) {}
+        public Monitor $monitor,
+        public ?string $oldStatus,
+        public string $newStatus,
+        public ?Check $check,
+    ) {}
 
     public function via(object $notifiable): array
     {
@@ -68,7 +68,7 @@ class MonitorStatusChangedNotification extends Notification implements ShouldQue
         }
 
         if ($incident?->duration_seconds) {
-            $mail->line('Total downtime: ' . $this->formatDuration($incident->duration_seconds));
+            $mail->line('Total downtime: '.$this->formatDuration($incident->duration_seconds));
         }
 
         return $mail;
@@ -80,6 +80,6 @@ class MonitorStatusChangedNotification extends Notification implements ShouldQue
             return "{$seconds}s";
         }
 
-        return intdiv($seconds, 60) . 'm ' . ($seconds % 60) . 's';
+        return intdiv($seconds, 60).'m '.($seconds % 60).'s';
     }
 }

@@ -16,7 +16,7 @@ class IntervalSecondsTest extends TestCase
     public function test_monitor_without_interval_gets_default_60(): void
     {
         $user = User::factory()->create();
-        
+
         $monitor = Monitor::create([
             'name' => 'Test Monitor',
             'url' => 'https://example.com',
@@ -30,7 +30,7 @@ class IntervalSecondsTest extends TestCase
     public function test_interval_of_1_is_rejected(): void
     {
         $user = User::factory()->create();
-        
+
         $response = $this->actingAs($user)->post('/monitors', [
             'name' => 'Test Monitor',
             'url' => 'https://example.com',
@@ -43,7 +43,7 @@ class IntervalSecondsTest extends TestCase
     public function test_valid_interval_is_accepted(): void
     {
         $user = User::factory()->create();
-        
+
         $response = $this->actingAs($user)->post('/monitors', [
             'name' => 'Test Monitor',
             'url' => 'https://example.com',
@@ -56,7 +56,7 @@ class IntervalSecondsTest extends TestCase
     public function test_never_checked_monitor_is_dispatched(): void
     {
         Queue::fake();
-        
+
         $user = User::factory()->create();
         $monitor = Monitor::factory()->create([
             'user_id' => $user->id,
@@ -76,7 +76,7 @@ class IntervalSecondsTest extends TestCase
     public function test_monitor_with_recent_check_is_not_dispatched(): void
     {
         Queue::fake();
-        
+
         $user = User::factory()->create();
         $monitor = Monitor::factory()->create([
             'user_id' => $user->id,

@@ -12,7 +12,7 @@ class UrlValidatorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->validator = new UrlValidator();
+        $this->validator = new UrlValidator;
     }
 
     public function test_localhost_is_blocked(): void

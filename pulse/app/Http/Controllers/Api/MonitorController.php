@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreMonitorRequest;
+use App\Http\Resources\CheckResource;
+use App\Http\Resources\IncidentResource;
 use App\Http\Resources\MonitorResource;
 use App\Models\Monitor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-  use App\Http\Resources\CheckResource;
-use App\Http\Resources\IncidentResource;
 
 class MonitorController extends Controller
 {
@@ -51,22 +51,22 @@ class MonitorController extends Controller
 
         return response()->json(null, 204);
     }
-  
-public function checks(Request $request, Monitor $monitor): JsonResponse
-{
-    $this->authorize('view', $monitor);
 
-    $checks = $monitor->checks()->latest('checked_at')->paginate(20);
+    public function checks(Request $request, Monitor $monitor): JsonResponse
+    {
+        $this->authorize('view', $monitor);
 
-    return CheckResource::collection($checks)->response();
-}
+        $checks = $monitor->checks()->latest('checked_at')->paginate(20);
 
-public function incidents(Request $request, Monitor $monitor): JsonResponse
-{
-    $this->authorize('view', $monitor);
+        return CheckResource::collection($checks)->response();
+    }
 
-    $incidents = $monitor->incidents()->latest('started_at')->paginate(20);
+    public function incidents(Request $request, Monitor $monitor): JsonResponse
+    {
+        $this->authorize('view', $monitor);
 
-    return IncidentResource::collection($incidents)->response();
-}
+        $incidents = $monitor->incidents()->latest('started_at')->paginate(20);
+
+        return IncidentResource::collection($incidents)->response();
+    }
 }

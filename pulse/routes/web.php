@@ -1,13 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MonitorController;
-use App\Http\Controllers\SettingsController;
-use App\Http\Controllers\StatusPageController;
-use App\Http\Controllers\PublicStatusPageController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\MonitorController;
+use App\Http\Controllers\PublicStatusPageController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\StatusPageController;
 use App\Livewire\MonitorShow;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('welcome');
 
@@ -31,6 +31,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/monitors/{monitor}/history', [MonitorController::class, 'clearHistory'])->name('monitors.history.clear');
     Route::get('/dashboard', [MonitorController::class, 'dashboard'])->name('dashboard');
     // Settings
-    Route::get('settings',          [SettingsController::class, 'index'])->name('settings.index');
-    Route::put('settings.profile',  [SettingsController::class, 'updateProfile'])->name('settings.profile');
+    Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::put('settings.profile', [SettingsController::class, 'updateProfile'])->name('settings.profile');
 });

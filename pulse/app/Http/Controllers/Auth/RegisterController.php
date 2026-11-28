@@ -30,7 +30,7 @@ class RegisterController extends Controller
             ],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'email.email'  => 'Please enter a valid email address (e.g. you@example.com).',
+            'email.email' => 'Please enter a valid email address (e.g. you@example.com).',
             'email.unique' => 'This email is already in use.',
             'password.min' => 'Password must be at least 8 characters.',
             'password.confirmed' => 'Passwords do not match.',

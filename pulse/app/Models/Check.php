@@ -2,21 +2,22 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Prunable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Check extends Model
 {
     use HasFactory, Prunable;
-    
+
     public $timestamps = false;
 
-   protected $fillable = [
+    protected $fillable = [
         'monitor_id',
         'status',
-        'status_code', 
+        'status_code',
         'response_time_ms',
         'error_message',
         'checked_at',
@@ -34,7 +35,7 @@ class Check extends Model
         return $this->belongsTo(Monitor::class);
     }
 
-    public function prunable(): \Illuminate\Database\Eloquent\Builder
+    public function prunable(): Builder
     {
         return static::where('checked_at', '<', now()->subDays(30));
     }

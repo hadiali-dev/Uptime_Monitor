@@ -15,7 +15,7 @@ class UpdateProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'  => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
                 'string',
@@ -29,7 +29,7 @@ class UpdateProfileRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.regex'  => 'Please enter a valid email address (e.g. you@example.com).',
+            'email.regex' => 'Please enter a valid email address (e.g. you@example.com).',
             'email.unique' => 'This email is already in use.',
         ];
     }

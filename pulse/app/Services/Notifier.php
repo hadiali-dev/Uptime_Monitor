@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\ApiToken;
 use App\Models\Monitor;
 use App\Models\NotificationPreference;
 use App\Models\User;
@@ -15,7 +14,7 @@ class Notifier
     /**
      * Notify a user about a monitor status change.
      *
-     * @param bool $sendEmail If false, skips email notification (used when email is handled by queued notification)
+     * @param  bool  $sendEmail  If false, skips email notification (used when email is handled by queued notification)
      */
     public function statusChanged(Monitor $monitor, int $userId, string $newStatus, bool $sendEmail = true): void
     {
@@ -33,10 +32,10 @@ class Notifier
 
         // Always log so we have a record regardless of channel state.
         Log::info('pulse.status_changed', [
-            'user_id'   => $user->id,
-            'monitor'   => $monitor->name,
-            'url'       => $monitor->url,
-            'status'    => $newStatus,
+            'user_id' => $user->id,
+            'monitor' => $monitor->name,
+            'url' => $monitor->url,
+            'status' => $newStatus,
         ]);
 
         // 1. Email - skip if $sendEmail is false (email handled by queued notification)
@@ -53,13 +52,13 @@ class Notifier
         // 2. Generic webhook
         if ($prefs->webhook_url) {
             $this->postWebhook($prefs->webhook_url, [
-                'event'     => 'monitor.status_changed',
-                'monitor'   => [
-                    'id'   => $monitor->id,
+                'event' => 'monitor.status_changed',
+                'monitor' => [
+                    'id' => $monitor->id,
                     'name' => $monitor->name,
-                    'url'  => $monitor->url,
+                    'url' => $monitor->url,
                 ],
-                'status'    => $newStatus,
+                'status' => $newStatus,
                 'timestamp' => now()->toIso8601String(),
             ]);
         }
@@ -77,11 +76,12 @@ class Notifier
         // Validate URL for SSRF protection
         $urlValidator = app(UrlValidator::class);
         $validation = $urlValidator->validate($url);
-        if (!$validation['valid']) {
+        if (! $validation['valid']) {
             Log::warning('pulse.webhook_blocked', [
                 'url' => parse_url($url, PHP_URL_HOST),
                 'reason' => $validation['error'],
             ]);
+
             return;
         }
 
@@ -103,8 +103,8 @@ class Notifier
             "Monitor: {$monitor->name}",
             "URL:     {$monitor->url}",
             "Status:  {$status}",
-            "When:    " . now()->toDayDateTimeString(),
-            "",
+            'When:    '.now()->toDayDateTimeString(),
+            '',
             "Open: {$url}",
         ]);
     }

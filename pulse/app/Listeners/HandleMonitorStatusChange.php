@@ -3,7 +3,6 @@
 namespace App\Listeners;
 
 use App\Events\MonitorStatusChanged;
-use App\Models\Monitor;
 use App\Services\Notifier;
 use Illuminate\Support\Facades\Log;
 
@@ -19,7 +18,7 @@ class HandleMonitorStatusChange
             $open = $monitor->incidents()->whereNull('resolved_at')->latest('started_at')->first();
             if (! $open) {
                 $monitor->incidents()->create([
-                    'started_at'  => now(),
+                    'started_at' => now(),
                     'resolved_at' => null,
                 ]);
             }

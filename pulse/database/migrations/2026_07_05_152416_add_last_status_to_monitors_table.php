@@ -10,16 +10,16 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::table('monitors', function (Blueprint $table) {
-        $table->string('last_status')->nullable()->after('is_active');
-    });
-}
+    {
+        Schema::table('monitors', function (Blueprint $table) {
+            $table->string('last_status')->nullable()->after('is_active');
+        });
+    }
 
-public function down(): void
-{
-    Schema::table('monitors', function (Blueprint $table) {
-        $table->dropColumn('last_status');
-    });
-}
+    public function down(): void
+    {
+        Schema::table('monitors', function (Blueprint $table) {
+            $table->dropColumn('last_status');
+        });
+    }
 };

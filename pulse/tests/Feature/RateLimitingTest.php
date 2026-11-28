@@ -41,7 +41,7 @@ class RateLimitingTest extends TestCase
         // Make 5 registration attempts
         for ($i = 1; $i <= 5; $i++) {
             $response = $this->postJson('/api/register', [
-                'name' => 'User' . $i,
+                'name' => 'User'.$i,
                 'email' => "user$i@example.com",
                 'password' => 'password',
                 'password_confirmation' => 'password',

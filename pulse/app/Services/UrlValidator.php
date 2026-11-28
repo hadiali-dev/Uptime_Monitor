@@ -28,8 +28,11 @@ class UrlValidator
     ];
 
     private int $connectTimeout = 5;
+
     private int $timeout = 10;
+
     private int $maxRedirects = 5;
+
     private int $maxResponseSize = 1048576; // 1MB
 
     /**
@@ -40,16 +43,16 @@ class UrlValidator
     {
         // Only allow http and https
         $parsed = parse_url($url);
-        if (!$parsed || !isset($parsed['scheme'])) {
+        if (! $parsed || ! isset($parsed['scheme'])) {
             return ['valid' => false, 'error' => 'Invalid URL: missing scheme'];
         }
 
         $scheme = strtolower($parsed['scheme']);
-        if (!in_array($scheme, ['http', 'https'])) {
+        if (! in_array($scheme, ['http', 'https'])) {
             return ['valid' => false, 'error' => 'Only HTTP and HTTPS schemes are allowed'];
         }
 
-        if (!isset($parsed['host'])) {
+        if (! isset($parsed['host'])) {
             return ['valid' => false, 'error' => 'Invalid URL: missing host'];
         }
 
@@ -81,7 +84,7 @@ class UrlValidator
     public function fetch(string $url): array
     {
         $validation = $this->validate($url);
-        if (!$validation['valid']) {
+        if (! $validation['valid']) {
             throw new \InvalidArgumentException($validation['error']);
         }
 
@@ -100,8 +103,8 @@ class UrlValidator
                         return [
                             'onRedirect' => function ($request, $response, $url) {
                                 $validation = $this->validate($url);
-                                if (!$validation['valid']) {
-                                    throw new \InvalidArgumentException('Redirect to blocked URL: ' . $validation['error']);
+                                if (! $validation['valid']) {
+                                    throw new \InvalidArgumentException('Redirect to blocked URL: '.$validation['error']);
                                 }
                             },
                         ];
@@ -115,20 +118,21 @@ class UrlValidator
                 'status' => $response->successful() ? 'up' : 'down',
                 'status_code' => $response->status(),
                 'response_time_ms' => $responseTimeMs,
-                'error_message' => $response->successful() ? null : 'HTTP ' . $response->status(),
+                'error_message' => $response->successful() ? null : 'HTTP '.$response->status(),
             ];
         } catch (\Throwable $e) {
-            throw new \RuntimeException('Request failed: ' . $e->getMessage());
+            throw new \RuntimeException('Request failed: '.$e->getMessage());
         }
     }
 
     private function isBlockedHostname(string $hostname): bool
     {
         foreach (self::BLOCKED_HOSTNAMES as $blocked) {
-            if ($hostname === $blocked || Str::endsWith($hostname, '.' . $blocked)) {
+            if ($hostname === $blocked || Str::endsWith($hostname, '.'.$blocked)) {
                 return true;
             }
         }
+
         return false;
     }
 
@@ -141,7 +145,7 @@ class UrlValidator
 
         // Try IPv4 first
         $records = dns_get_record($hostname, DNS_A);
-        if ($records !== false && !empty($records)) {
+        if ($records !== false && ! empty($records)) {
             foreach ($records as $record) {
                 if (isset($record['ip'])) {
                     return $record['ip'];
@@ -151,7 +155,7 @@ class UrlValidator
 
         // Try IPv6
         $records = dns_get_record($hostname, DNS_AAAA);
-        if ($records !== false && !empty($records)) {
+        if ($records !== false && ! empty($records)) {
             foreach ($records as $record) {
                 if (isset($record['ipv6'])) {
                     return $record['ipv6'];
@@ -191,6 +195,7 @@ class UrlValidator
         $ip = ip2long($ip);
         $subnet = ip2long($subnet);
         $mask = -1 << (32 - $bits);
+
         return ($ip & $mask) === ($subnet & $mask);
     }
 
@@ -201,6 +206,7 @@ class UrlValidator
         // Convert both to binary and compare
         $ipBinary = $this->ipToBinary($ip);
         $subnetBinary = $this->ipToBinary($subnet);
+
         return substr($ipBinary, 0, $bits) === substr($subnetBinary, 0, $bits);
     }
 
@@ -213,6 +219,7 @@ class UrlValidator
                 $binary .= str_pad(decbin(ord($ip[$i])), 8, '0', STR_PAD_LEFT);
             }
         }
+
         return $binary;
     }
 }

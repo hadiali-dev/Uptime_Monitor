@@ -10,7 +10,6 @@ use App\Models\Monitor;
 use App\Models\NotificationPreference;
 use App\Models\User;
 use App\Notifications\MonitorStatusChangedNotification;
-use App\Services\Notifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Check;
-use App\Models\Incident;
 use App\Models\Monitor;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;

@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Events\MonitorStatusChanged;
 use App\Models\Monitor;
 use App\Services\UrlValidator;
 use Illuminate\Bus\Queueable;
@@ -11,22 +12,23 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Http;
-use App\Events\MonitorStatusChanged;
-class CheckMonitorJob implements ShouldQueue, ShouldBeUnique
+
+class CheckMonitorJob implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public int $timeout = 15;
+
     public int $tries = 1;
+
     public int $uniqueFor = 60;
 
     public function __construct(
-        public Monitor $monitor,)
-    {}
+        public Monitor $monitor, ) {}
 
     public function uniqueId(): string
     {
-        return 'check-monitor-' . $this->monitor->id;
+        return 'check-monitor-'.$this->monitor->id;
     }
 
     public function handle(UrlValidator $urlValidator): void
@@ -35,15 +37,16 @@ class CheckMonitorJob implements ShouldQueue, ShouldBeUnique
 
         // Validate URL before making request (SSRF protection)
         $validation = $urlValidator->validate($this->monitor->url);
-        if (!$validation['valid']) {
+        if (! $validation['valid']) {
             $check = $this->monitor->checks()->create([
                 'status' => 'down',
                 'status_code' => null,
                 'response_time_ms' => null,
-                'error_message' => 'URL blocked: ' . $validation['error'],
+                'error_message' => 'URL blocked: '.$validation['error'],
                 'checked_at' => now(),
             ]);
             $this->handleStatusChange($check);
+
             return;
         }
 
@@ -62,7 +65,7 @@ class CheckMonitorJob implements ShouldQueue, ShouldBeUnique
                 'status' => $status,
                 'status_code' => $response->status(),
                 'response_time_ms' => $responseTimeMs,
-                'error_message' => $response->successful() ? null : 'HTTP ' . $response->status(),
+                'error_message' => $response->successful() ? null : 'HTTP '.$response->status(),
                 'checked_at' => now(),
             ]);
         } catch (\Throwable $e) {

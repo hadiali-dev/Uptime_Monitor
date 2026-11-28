@@ -87,6 +87,6 @@ class MonitorController extends Controller
         ]);
 
         return redirect()->route('monitors.show', $monitor)
-            ->with('success', 'History cleared for ' . $monitor->name . '.');
+            ->with('success', 'History cleared for '.$monitor->name.'.');
     }
 }
