@@ -139,7 +139,7 @@ jobs:
 
       # Build once, load into the local Docker daemon so we can scan it.
       - name: Build image (local)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./pulse
           load: true
@@ -160,7 +160,7 @@ jobs:
       # Same build again: every layer comes from the cache, so this is fast.
       - name: Push image
         if: github.event_name == 'push'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./pulse
           push: true
