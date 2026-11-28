@@ -23,7 +23,7 @@ defaults:
     working-directory: pulse
 
 env:
-  PHP_VERSION: "8.5"
+  PHP_VERSION: "8.3"
   NODE_VERSION: "22"
 
 jobs:
@@ -51,6 +51,9 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ hashFiles('pulse/composer.lock') }}
           restore-keys: composer-
+
+      - name: Ensure Laravel writable dirs exist
+        run: mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
 
       - run: composer install --prefer-dist --no-interaction --no-progress
 
@@ -88,6 +91,9 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: pulse/package-lock.json
+
+      - name: Ensure Laravel writable dirs exist
+        run: mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
 
       - run: composer install --prefer-dist --no-interaction --no-progress
 
