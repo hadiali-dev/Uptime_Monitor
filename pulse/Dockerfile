@@ -25,11 +25,11 @@ COPY . .
 COPY --from=vendor /app/vendor ./vendor
 RUN npm run build
 
-FROM php:8.3-fpm-alpine AS app
+FROM php:8.5-fpm-alpine AS app
 
 COPY --from=ghcr.io/mlocati/php-extension-installer:latest \
      /usr/bin/install-php-extensions /usr/local/bin/
-RUN install-php-extensions pdo_pgsql pcntl opcache bcmath 
+RUN install-php-extensions pdo_pgsql pcntl bcmath 
 
 # Production PHP settings (no error display, sane defaults)
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
