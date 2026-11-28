@@ -15,7 +15,7 @@ RUN composer dump-autoload --no-dev --optimize --no-scripts
 # ---------------------------------------------------------------
 # Stage 2: Frontend assets (Vite build)
 # ---------------------------------------------------------------
-FROM node:22-alpine AS assets
+FROM node:26-alpine AS assets
 WORKDIR /app
 
 COPY package.json package-lock.json ./
