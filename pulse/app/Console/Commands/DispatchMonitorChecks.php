@@ -11,19 +11,30 @@ class DispatchMonitorChecks extends Command
     protected $signature = 'pulse:dispatch-checks';
     
     protected $description = 'Dispatch check jobs for monitors that are due';
-
     public function handle(): void
-    {
-        $monitors = Monitor::where('is_active', true)->get();
+{
+    $dispatched = 0;
+    $due = fn ($q) => $q->whereNull('next_check_at')
+                        ->orWhere('next_check_at', '<=', now());
 
-        foreach ($monitors as $monitor) {
-            $due = $monitor->last_checked_at === null
-                || $monitor->last_checked_at->addSeconds($monitor->interval_seconds)->isPast();
+    Monitor::where('is_active', true)
+        ->where($due)
+        ->chunkById(200, function ($monitors) use (&$dispatched, $due) {
+            foreach ($monitors as $monitor) {
+                // Atomic claim: only one run can win this UPDATE
+                $claimed = Monitor::whereKey($monitor->id)
+                    ->where($due)
+                    ->update([
+                        'next_check_at' => now()->addSeconds($monitor->interval_seconds),
+                    ]);
 
-            if ($due) {
-                CheckMonitorJob::dispatch($monitor);
-                $this->info("Dispatched check for: {$monitor->name}");
+                if ($claimed) {
+                    CheckMonitorJob::dispatch($monitor);
+                    $dispatched++;
+                }
             }
-        }
-    }
+        });
+
+    $this->info("Dispatched {$dispatched} checks");
+}
 }

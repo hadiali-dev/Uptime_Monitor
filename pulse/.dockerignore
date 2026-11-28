@@ -1,0 +1,29 @@
+.git
+.gitignore
+.gitattributes
+.editorconfig
+
+# Secrets and local config: never bake into an image
+.env
+.env.*
+!.env.example
+
+# Rebuilt inside the image
+vendor
+node_modules
+public/build
+public/hot
+
+# Local state and junk
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+database/*.sqlite
+.phpunit.result.cache
+.dbg
+
+# Notes and dumps that don't belong in an image
+all-code.txt
+agents.md
+front.md
