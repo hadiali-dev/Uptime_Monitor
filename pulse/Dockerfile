@@ -25,7 +25,7 @@ COPY . .
 COPY --from=vendor /app/vendor ./vendor
 RUN npm run build
 
-FROM php:8.5-fpm-alpine AS app
+FROM php:8.6-fpm-alpine AS app
 
 # Pull in OS security patches the base image doesn't have yet
 RUN apk upgrade --no-cache    
