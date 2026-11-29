@@ -28,7 +28,7 @@ RUN npm run build
 FROM php:8.5-fpm-alpine AS app
 
 # Pull in OS security patches the base image doesn't have yet
-RUN apk upgrade --no-cache
+RUN apk upgrade --no-cache    
 
 COPY --from=ghcr.io/mlocati/php-extension-installer:latest \
      /usr/bin/install-php-extensions /usr/local/bin/
